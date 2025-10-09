@@ -26,13 +26,93 @@ La programacion orientada a objetos (POO) es una tecnica de programacion que per
 \end{itemize}
 
 \newpage
-\subsection{Polimorfismo}
+\subsection{Herencia}
+La herencia es un mecanismo de la programacion orientada a aobjetos en la que una Superclase puede heredar atributos o metodos a una subclase. \\
+Es fundamental en la reutilizacion del codigo, ya que no deberan repetirse atributos ni metodos. Permite una estructura mucho mas organizada. \\
+
+
+\textbf{Diagrama UML de Herencia:}
+
+\begin{verbatim}
+           Animal
+           ------
+           - nombre
+           + dormir()
+              |
+              |
+         _____|_____
+        |           |
+      Perro       Gato
+      ------      -----
+      +hablar()   +hablar()
+\end{verbatim}
+
+\textbf{Como se veria el codigo de este diagrama:}\\
+
+\begin{verbatim}
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    @abstractmethod
+    def hablar(self):
+        pass
+
+class Perro(Animal):
+    def hablar(self):
+        print(f"{self.nombre} dice: Guau")
+
+class Gato(Animal):
+    def hablar(self):
+        print(f"{self.nombre} dice: Miau")
+
+# Polimorfismo en acción
+animales = [Perro("Rex"), Gato("Michi")]
+for a in animales:
+    a.hablar()
+
+\end{verbatim}
 
 \newpage
-\subsection{Herencia}
+\subsection{Polimorfismo}
+El polimorfismo es la capacidad que tiene un objeto para tomar distintas formas. \\
+Lo que quiere decir que una misma interfaz o un mismo metodo pueden ser tomado por distintos objetos pero cada objeto lo realizara d eanera distinta dependiendo de su clase, esto es muy util para reutilizar codigo y dar felxibilidad.\\
+\textbf{Existen distintos tipos de polimorfismo:}
+\begin{itemize}
+\item \textbf{Polimorfismo de sobreescritura o overriding:} Se usa en la herencia cuando se quiere que una clase hija tenga un comportamiento distinto a la clase padre pero con la misma interfaz.
+\item \textbf{Polimorfismo de sobrecarga o overloading:} Funciona cuando se quiere utiliar un mismo metodo, pero con una distinta cantidad o tipo de parametro.
+\end{itemize}
+
 
 \newpage
 \subsection{Clases abstractas}
+Una clase abstracta es basicamente una clase que no puede ser instanciada directamente, se utiliza principalmente para que otras clases hereden metodos de ella. Pero no se pueden crear objetos de la clase abstracta en si misma. En python, se usa AB para declarar una clase abstracta y @abstracmethos para definir que metodos es obligatorio y que lo debera utilizar la clase hija.\\
+
+\textbf{Ejemplo de codigo}
+\\
+
+\begin{verbatim}
+from abc import ABC, abstractmethod
+
+class Animal(ABC):  # Clase abstracta
+    @abstractmethod
+    def hablar(self):
+        pass  # Método obligatorio
+
+    def dormir(self):  # Método concreto
+        print("Zzz... durmiendo")
+
+class Perro(Animal):
+    def hablar(self):
+        print("Guau")
+
+# perro = Animal()  # ERROR, no se puede instanciar
+perro = Perro()
+perro.hablar()  # Guau
+perro.dormir()  # Zzz... durmiendo
+\end{verbatim}
 
 \newpage
 \subsection{Interfazes}
