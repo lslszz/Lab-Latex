@@ -117,7 +117,79 @@ perro.dormir()  # Zzz... durmiendo
 \newpage
 \subsection{Interfazes}
 
+Una interfaz es un contrato que define qué métodos debe implementar una clase. 
+En Python se implementan con clases abstractas.
+
+\textbf{Características:}
+\begin{itemize} 
+    \item Define métodos que deben ser implementados
+    \item Obliga a las clases a tener esos métodos
+    \item Permite tratar diferentes clases de forma uniforme
+\end{itemize}
+
+\textbf{Ejemplo:}
+
+\begin{verbatim}
+from abc import ABC, abstractmethod
+
+class Volador(ABC):
+    @abstractmethod
+    def volar(self):
+        pass
+
+class Pajaro(Volador):
+    def volar(self):
+        print("Volando...")
+
+class Avion(Volador):
+    def volar(self):
+        print("Volando...")
+\end{verbatim}
+
 \newpage
+
 \section{MRO}
 
+El \textbf{MRO} (Method Resolution Order), orden de resolucion de metodo, es una especie de regla que utiliza python para definir los metodos en un orden de prioridad, para saber que metodo debe utilizar primero. Es fundamental para evitar conflicto de herencias multiples, Es increiblemente util cuando se combinan clases abstractas herencias multiples y sobreescritura.
+Si no se encuentra algo en la clase hija python recurrira al padre, hasta que logre encontrar el metodo.\\
+
+\textbf{Ejemplo con esquema}
+\begin{verbatim}
+            Z
+       -----
+       + metodo()
+        |
+  ______|______
+ |             |
+ X             Y
+ -----         -----
+ + metodo()     + metodo()
+        |
+     object
+
+\end{verbatim}
+
+En este esquema Z hreda de X e Y, al llamar al metodo, el MRO comienza buscando en Z, como no lo encuentra busca en X y luego en Y, asi hasta que lo encuentra en object.
+
+\textbf{En codigo se veria algo asi}
+
+\begin{verbatim}
+    class A:
+    def saludo(self):
+        print("Hola desde A")
+
+class B(A):
+    def saludo(self):
+        print("Hola desde B")
+
+class C(B):
+    pass
+
+c = C()
+c.saludo()  # ¿Qué imprime?
+
+\end{verbatim}
+Primero busca en C, no esta y busca en B, e imprime "Hola desde B", no llega a A, ya que encontro el metodo antes.
+
 \end{document}
+
